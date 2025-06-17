@@ -1,6 +1,6 @@
 ### Table of Contents
 
-[Home](Home)
+- [Home](Home)
 
 #### API User Guide
 
@@ -10,9 +10,9 @@
 
 #### Software Design
 
-- [Architecture](Software-Architecture)
-  - [Database](Architecture#database-structure)
-  - [Code Design](Architecture#code-design)
+- [Software Architecture](Software-Architecture)
+  - [Database](Software-Architecture#database-schema)
+  - [Code Design](Software-Architecture#code-design)
 - [Configuration Options](Configuration)
 - [Testing](Testing)
 

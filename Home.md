@@ -13,9 +13,9 @@ A microservice focused on permitting exchange, aggregation and collection using 
 
 ## Software Design
 
-- [Architecture](Software-Architecture)
-  - [Database](Architecture#database-structure)
-  - [Code Design](Architecture#code-design)
+- [Software Architecture](Software-Architecture)
+  - [Database](Software-Architecture#database-schema)
+  - [Code Design](Software-Architecture#code-design)
 - [Configuration Options](Configuration)
 - [Testing](Testing)
 
