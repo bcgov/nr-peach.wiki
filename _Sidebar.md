@@ -18,7 +18,7 @@
 
 #### Infrastructure Design
 
-- [Hosted Service Architecture](Cloud-Architecture)
+- [Cloud Architecture](Cloud-Architecture)
 
 #### Product Roadmap
 

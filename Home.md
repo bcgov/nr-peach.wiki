@@ -21,7 +21,7 @@ A microservice focused on permitting exchange, aggregation and collection using 
 
 ## Infrastructure Design
 
-- [Hosted Service Architecture](Cloud-Architecture)
+- [Cloud Architecture](Cloud-Architecture)
 
 ## Product Roadmap
 
