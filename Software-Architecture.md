@@ -44,6 +44,10 @@ The code structure in PEACH follows a simple, layered structure adhering to best
 Each layer is designed to focus on one specific aspect of business logic. Calls between layers are designed to be deliberate, scoped, and contained. This hopefully makes it easier to tell at a glance what each piece of code is doing and what it depends on. For example, the validation layer sits between the routes and controllers. It ensures that incoming network calls are properly formatted before proceeding with execution.
 
 ```mermaid
+---
+title: Software Stack Diagram
+---
+
 graph LR
     routes --> middlewares
     middlewares --> validators
