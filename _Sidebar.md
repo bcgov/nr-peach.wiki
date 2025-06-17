@@ -10,11 +10,11 @@
 
 #### Software Design
 
+- [Design Principles](Design-Principles)
 - [Software Architecture](Software-Architecture)
   - [Database](Software-Architecture#database-schema)
   - [Code Design](Software-Architecture#code-design)
-- [Configuration Options](Configuration)
-- [Testing](Testing)
+- [Configuration](Configuration)
 
 #### Infrastructure Design
 
