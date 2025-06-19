@@ -5,13 +5,23 @@
 
 This page outlines the general usage patterns and organization of the PEACH API. This article is intended for a technical audience, and for people who are planning on using the API endpoints.
 
-The PEACH API is documented using the OpenAPI Specification standard. A human-readable version of it can be viewed [here via Redocly](https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/bcgov/nr-peach/refs/heads/main/src/docs/openapi.yaml#tag/Processes).
-
 ## Table of Contents
 
+- [Overview](#overview)
 - [Processes](#processes)
 - [Records](#records)
 - [Systems](#systems)
+
+## Overview
+
+The PEACH API is documented using the OpenAPI Specification standard:
+
+- [OpenAPI via Redocly](https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/bcgov/nr-peach/refs/heads/main/src/docs/openapi.yaml) (Human Readable)
+- [OpenAPI YAML](https://github.com/bcgov/nr-peach/blob/main/src/docs/openapi.yaml) (Raw YAML)
+
+### Query Parameters
+
+The PEACH API provides a RESTful interface for managing various resources related to PIES. One of the key principles for resource retrieval is the use of gentle fallback mechanisms. For most endpoints, client applications should be able to retrieve resources using only the `record_id` for a specific record. However, in cases where just the `record_id` is not sufficient (e.g., when multiple records share the same ID), additional query parameters like `system_id` will be required to disambiguate the request. Client applications will know when disambiguation is required when the request yields an HTTP 409 Conflict response.
 
 ## Processes
 
