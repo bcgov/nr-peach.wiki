@@ -61,6 +61,26 @@ Client applications will know when disambiguation is required when the request y
 
 Operations for managing Process Events.
 
+### List Process Events
+
+- **Endpoint**: `GET /process-events`
+- **Description**: Retrieves a set of all known ProcessEvents associated with a record.
+
+### Merge Process Events
+
+- **Endpoint**: `POST /process-events`
+- **Description**: Adds and merges all known ProcessEvents associated with a record.
+
+### Assert Process Events
+
+- **Endpoint**: `PUT /process-events`
+- **Description**: Replaces all known ProcessEvents associated with a record.
+
+### Delete Process Events
+
+- **Endpoint**: `DELETE /process-events`
+- **Description**: Deletes all known ProcessEvents associated with a record.
+
 ## Records
 
 > [!NOTE]
@@ -68,9 +88,39 @@ Operations for managing Process Events.
 
 Operations for managing Records and Record Linkages.
 
+### List Record Linkages
+
+- **Endpoint**: `GET /record-linkages`
+- **Description**: Retrieves a flattened set of all known RecordLinkages associated with a record.
+
+### Add Record Linkage
+
+- **Endpoint**: `PUT /record-linkages`
+- **Description**: Adds RecordLinkages associated with a record.
+
+### Delete Record Linkage
+
+- **Endpoint**: `DELETE /record-linkages`
+- **Description**: Deletes a specific RecordLinkage associated with a record.
+
 ## Systems
 
 > [!NOTE]
 > **Behavior in this section is not finalized and may change over time**
 
 Operations for managing Systems. May potentially proxy to JIRA API.
+
+### Check System
+
+- **Endpoint**: `GET /systems`
+- **Description**: Checks if a specific system has records being tracked. Returns true if the system is being tracked, false if system is known but not tracked, 404 if not found in JIRA ITSM (TBD in scope?).
+
+### Get Record Header
+
+- **Endpoint**: `GET /system-records`
+- **Description**: Get a specific system record header
+
+### Delete Record
+
+- **Endpoint**: `DELETE /system-records`
+- **Description**: Deletes a specific RecordLinkage associated with a record.
