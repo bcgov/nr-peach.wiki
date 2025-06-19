@@ -1,8 +1,5 @@
 # Endpoint Notes
 
-> [!NOTE]
-> **Documentation on this page is still under construction**
-
 This page outlines the general usage patterns and organization of the PEACH API. This article is intended for a technical audience, and for people who are planning on using the API endpoints.
 
 ## Table of Contents
@@ -56,9 +53,6 @@ Client applications will know when disambiguation is required when the request y
 
 ## Processes
 
-> [!NOTE]
-> **Behavior in this section is not finalized and may change over time**
-
 Operations for managing Process Events.
 
 ### List Process Events
@@ -66,20 +60,32 @@ Operations for managing Process Events.
 - **Endpoint**: `GET /process-events`
 - **Description**: Retrieves a set of all known ProcessEvents associated with a record.
 
+This endpoint focuses on retrieving all ProcessEvents associated with a specific record. The response body should comply with the [ProcessEventSet](https://bcgov.github.io/nr-pies/docs/spec/element/message/process_event_set) message element definition.
+
 ### Merge Process Events
 
 - **Endpoint**: `POST /process-events`
 - **Description**: Adds and merges all known ProcessEvents associated with a record.
+
+This endpoint is used to add and modify new ProcessEvents to a specific record. It allows clients to submit a set of ProcessEvents that should be associated with the record. The request body should comply with the [ProcessEventSet](https://bcgov.github.io/nr-pies/docs/spec/element/message/process_event_set) message element definition.
+
+When using this endpoint, the client may provide an incomplete set of ProcessEvents. The server will attempt to merge the provided events with the existing ones, ensuring that any new events are added and existing ones are updated as necessary. Refer to the [Merge Algorithm](Design-Principles#merge-algorithm) for more details on how merging is handled.
 
 ### Assert Process Events
 
 - **Endpoint**: `PUT /process-events`
 - **Description**: Replaces all known ProcessEvents associated with a record.
 
+This endpoint is used to assert the current state of ProcessEvents associated with a record. It replaces all existing ProcessEvents with the provided set, ensuring that the record reflects the latest state of its associated processes. This operation is idempotent, meaning that multiple identical requests will have the same effect as a single request.
+
+When using this endpoint, the client should ensure that the provided set of ProcessEvents is complete and accurate, as it will overwrite any existing events. This is particularly useful in scenarios where a record needs to be reset or updated with a new set of process events as sent by the client.
+
 ### Delete Process Events
 
 - **Endpoint**: `DELETE /process-events`
 - **Description**: Deletes all known ProcessEvents associated with a record.
+
+This endpoint will purge all ProcessEvents associated with a specific record. It is intended for use in scenarios where a record needs to be reset or cleared of all associated process events. Note that this operation is irreversible and should be used with caution. This operation will not delete the record itself, only its associated process events.
 
 ## Records
 
@@ -93,15 +99,21 @@ Operations for managing Records and Record Linkages.
 - **Endpoint**: `GET /record-linkages`
 - **Description**: Retrieves a flattened set of all known RecordLinkages associated with a record.
 
+This endpoint focuses on retrieving all RecordLinkages associated with a specific record. The response body should yield an array of [RecordLinkage](https://bcgov.github.io/nr-pies/docs/spec/element/message/record_linkage) message elements.
+
 ### Add Record Linkage
 
 - **Endpoint**: `PUT /record-linkages`
 - **Description**: Adds RecordLinkages associated with a record.
 
+This endpoint is used to add new RecordLinkages to a specific record. It allows clients to associate additional records with the current record, enhancing the relationships and connections between different records in different systems. The request body should comply with the [RecordLinkage](https://bcgov.github.io/nr-pies/docs/spec/element/message/record_linkage) message element definition.
+
 ### Delete Record Linkage
 
 - **Endpoint**: `DELETE /record-linkages`
 - **Description**: Deletes a specific RecordLinkage associated with a record.
+
+This endpoint is used to delete a specific RecordLinkage associated with a record. It allows clients to remove the association between two records, effectively severing the link between them. The request should identify the two records that are linked together, and the request will remove the linkage between them. This operation is useful for maintaining the integrity of record relationships and ensuring that only relevant linkages are retained.
 
 ## Systems
 
@@ -115,12 +127,18 @@ Operations for managing Systems. May potentially proxy to JIRA API.
 - **Endpoint**: `GET /systems`
 - **Description**: Checks if a specific system has records being tracked. Returns true if the system is being tracked, false if system is known but not tracked, 404 if not found in JIRA ITSM (TBD in scope?).
 
+This endpoint behaves as a predicate to determine if a specific system is being tracked by the PEACH API. It returns a boolean value indicating whether the system has records associated with it. If the system is known but not currently tracked, it will return false. If the system is not found in the JIRA ITSM, it will return a 404 Not Found response.
+
 ### Get Record Header
 
 - **Endpoint**: `GET /system-records`
 - **Description**: Get a specific system record header
 
+This endpoint retrieves the header information for a specific system record. The response body should comply with the [Header](https://bcgov.github.io/nr-pies/docs/spec/element/data/header) data element definition. The main purpose of this endpoint is to provide a quick overview of the record's metadata, and also doubles as a way to check if the record exists in the system.
+
 ### Delete Record
 
 - **Endpoint**: `DELETE /system-records`
 - **Description**: Deletes a specific RecordLinkage associated with a record.
+
+This endpoint is used to delete a specific record from the system. It allows clients to remove a record and all its associated data from the PEACH API. The request should identify the record to be deleted, and the operation will remove it from the system entirely. This operation is irreversible and should be used with caution, as it will permanently delete the record and all its associated data.
