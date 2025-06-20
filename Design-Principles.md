@@ -27,6 +27,10 @@ This page describes the general design principles and guidelines driving the dev
 > [!NOTE]
 > **Behavior in this section is not finalized and may change over time**
 
+We have implemented an abstraction of a reusable and atomic LRU (Least Recently Used) memory cache for arbitrary database table records. This cache is designed to efficiently store and retrieve **singleton** records while maintaining a fixed size, automatically evicting the least recently used records when the cache is full, or when a record expires.
+
+Services may opt-in to use this cache for frequently accessed records, allowing for faster retrieval and reduced database load. Under certain conditions, the cache can improve response times significantly, as many lookups are highly repetitive in nature and can benefit from in-memory caching. We have intentionally designed our cacheWrapper pattern to be hot-swappable with the underlying repository logic, allowing us to easily switch between cached and non-cached operations without significant code changes.
+
 ## Merge Algorithm
 
 > [!NOTE]
