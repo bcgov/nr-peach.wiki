@@ -89,8 +89,8 @@ This endpoint will purge all ProcessEvents associated with a specific record. It
 
 ## Records
 
-> [!NOTE]
-> **Behavior in this section is not finalized and may change over time**
+> [!WARNING]
+> Behavior in this section is not finalized and may change over time
 
 Operations for managing Records and Record Linkages.
 
@@ -117,8 +117,8 @@ This endpoint is used to delete a specific RecordLinkage associated with a recor
 
 ## Systems
 
-> [!NOTE]
-> **Behavior in this section is not finalized and may change over time**
+> [!WARNING]
+> Behavior in this section is not finalized and may change over time
 
 Operations for managing Systems. May potentially proxy to JIRA API.
 

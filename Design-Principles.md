@@ -1,7 +1,7 @@
 # Design Principles
 
 > [!NOTE]
-> **Documentation on this page is still under construction**
+> Documentation on this page is still under construction
 
 This page describes the general design principles and guidelines driving the development of the PEACH API.
 
@@ -15,17 +15,17 @@ This page describes the general design principles and guidelines driving the dev
 ## Core Features
 
 > [!NOTE]
-> **Behavior in this section is not finalized and may change over time**
+> Behavior in this section is not finalized and may change over time
 
 ## Design Scope
 
 > [!NOTE]
-> **Behavior in this section is not finalized and may change over time**
+> Behavior in this section is not finalized and may change over time
 
 ## LRU Cache Strategy
 
 > [!NOTE]
-> **Behavior in this section is not finalized and may change over time**
+> Behavior in this section is not finalized and may change over time
 
 We have implemented an abstraction of a reusable and atomic LRU (Least Recently Used) memory cache for arbitrary database table records. This cache is designed to efficiently store and retrieve **singleton** records while maintaining a fixed size, automatically evicting the least recently used records when the cache is full, or when a record expires.
 
@@ -58,4 +58,4 @@ graph LR
 ## Merge Algorithm
 
 > [!NOTE]
-> **Behavior in this section is not finalized and may change over time**
+> Behavior in this section is not finalized and may change over time

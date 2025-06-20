@@ -2,9 +2,6 @@
 
 A microservice focused on permitting exchange, aggregation and collection using PIES.
 
-> [!NOTE]
-> **Documentation in this wiki is still under construction**
-
 ## API User Guide
 
 - [Authentication](Authentication)

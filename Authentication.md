@@ -1,7 +1,7 @@
 # Authentication
 
 > [!NOTE]
-> **Documentation on this page is still under construction**
+> Documentation on this page is still under construction
 
 This page describes how to authenticate requests to the PEACH API.
 

@@ -1,7 +1,7 @@
 # Configuration
 
 > [!NOTE]
-> **Documentation on this page is still under construction**
+> Documentation on this page is still under construction
 
 This page describes how to configure requests to the PEACH API.
 
