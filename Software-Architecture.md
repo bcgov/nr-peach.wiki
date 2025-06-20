@@ -45,15 +45,17 @@ Each layer is designed to focus on one specific aspect of business logic. Calls 
 
 ```mermaid
 ---
-title: Software Stack Diagram
+title: Network Request Flow Diagram
 ---
 
 graph LR
+    ST@{ shape: sm-circ, label: "Start" } --> routes
     routes --> middlewares
     middlewares --> validators
     validators --> controllers
     controllers --> services
     services --> repositories
+    repositories --> EN@{ shape: fr-circ, label: "End" }
 ```
 
 #### Middleware & Routing
