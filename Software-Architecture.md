@@ -87,7 +87,7 @@ Validation leverages JSON Schema validation through the `ajv` library as well as
 
 PEACH is designed to be a performant and efficient microservice. We focus on optimizing the codebase in several key areas:
 
-1. **Caching**: We implement caching strategies to reduce the load on the database and improve response times. This involves using an in-memory LRU caching approach for frequently accessed table data, allowing us to bypass database queries for heavily used resources. This caching layer is designed to be hot-swappable in the application logic, allowing us to cache responses without requiring significant changes to the codebase.
+1. **Caching**: We implement caching strategies to reduce the load on the database and improve response times. This involves using an in-memory LRU caching approach for frequently accessed table data, allowing us to bypass database queries for heavily used resources. This caching layer is designed to be hot-swappable in the application logic, allowing us to cache responses without requiring significant changes to the codebase. We outline more of the caching strategy in the [LRU Cache Strategy](Design-Principles#lru-cache-strategy) section of the Design Principles document.
 
 2. **Asynchronous Processing**: We leverage asynchronous processing and query parallelization to minimize the impact of long-running transactions. Where appropriate, we leverage `Promise.all()` to allow multiple non-blocking database queries to be executed in parallel. This helps to reduce the overall response time for API requests and maximize DB pool utilization.
 
