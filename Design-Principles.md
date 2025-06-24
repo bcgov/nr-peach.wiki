@@ -14,13 +14,36 @@ This page describes the general design principles and guidelines driving the dev
 
 ## Core Features
 
-> [!NOTE]
-> Behavior in this section is not finalized and may change over time
+The NR Permitting Exchange, Aggregation and Collection Hub is a microservice designed with the following core features:
+
+- **Permitting Exchange**: Facilitates the exchange of standardized PIES permitting data between different systems.
+- **Aggregation**: Collects and aggregates PIES permitting data from various sources.
+- **Collection**: Provides a centralized hub for collecting and managing PIES permitting data.
+
+The architecture of PEACH emphasizes a loosely coupled approach, offering flexibility to adapt to evolving data and exchange standards. This approach enables line-of-business (LOB) systems to modernize incrementally at their own pace. Additionally, it provides a reliable and standardizable mechanism to ensure the consumption and provision of consistent, standardized permitting data that can be utilized across various sectors and services.
 
 ## Design Scope
 
 > [!NOTE]
 > Behavior in this section is not finalized and may change over time
+
+We envision the PEACH API to be one of the potentially many microservices and systems that will leverage the [PIES](https://bcgov.github.io/nr-pies/) ecosystem. While PEACH will initially serve as a primary hub for PIES structured data, it will not be the only system to do so. Other systems may also implement PIES data structures and exchange mechanisms, and PEACH may interact with these systems as needed.
+
+Some of the core design principles and boundaries for what PEACH will and will not do include:
+
+- Data Scope
+  - PEACH shall behave as a derivative, caching source of truth for transformed standardized [PIES](https://bcgov.github.io/nr-pies/) formated data.
+  - PEACH shall not be a primary source of truth for PIES data, but rather act as a convenient hub that aggregates and collects data from various sources.
+  - PEACH will consider all PIES data inserted by originating systems as canonical once it has been transformed and stored in the hub.
+  - PEACH will not implement custom data formats, definitions or structures outside of the PIES ecosystem.
+- Data Structure
+  - PEACH shall only accept transformed standardized PIES formatted data.
+  - PEACH shall only provide responses in transformed standardized PIES format.
+  - PEACH shall be an idempotent service, meaning that it will actively de-duplicate information within the hub to ensure consistency and reliability.
+  - PEACH will not alter the meaning or context of the PIES data it processes.
+- Data Organization
+  - PEACH will assume that all PIES data pushed to it is considered correct and valid by the originating system.
+  - Originating systems may require an interim ETL service to pull data from their syste m and push it into PEACH.
 
 ## LRU Cache Strategy
 
