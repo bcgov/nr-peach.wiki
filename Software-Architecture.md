@@ -85,6 +85,15 @@ The validators layer contains logic that examines and enforces incoming request 
 
 Validation leverages JSON Schema validation through the `ajv` library as well as some custom dictionary-based validation logic. This allows us to ensure that both the structure and the content of incoming requests are valid before they reach the business logic layer. The validators are designed to be reusable and composable, allowing for easy extension and modification as the API evolves.
 
+#### Error Handling
+
+Error handling in PEACH is designed to be consistent and informative. Any thrown errors will fall into one of two categories: known response errors, or unexpected errors. Depending on the type of error classification, we will handle the error differently.
+
+For known response errors, we will leverage the [Problem](https://github.com/bcgov/nr-peach/blob/main/src/utils/problem.ts) utility to generate a standardized error response compliant with RFC9457. This ensures that all known errors are handled in a consistent manner, providing clear and actionable feedback to the client. For all other unexpected errors, a simple and generic `throw new Error()` will cover the majority of cases, as these are typically indicative of bugs or issues that need to be addressed in the codebase. This approach allows us to differentiate between expected and unexpected errors, making it easier to debug and maintain the application.
+
+> [!NOTE]
+> As a convention, only controllers and middlewares should throw Problem errors; the rest of the codebase should not throw Problem errors, and instead only throw generic errors. This helps ensure that we only expose and handle network request concerns at the appropriate layers, while keeping the rest of the codebase focused on business logic and data manipulation.
+
 ### Optimization
 
 PEACH is designed to be a performant and efficient microservice. We focus on optimizing the codebase in several key areas:
