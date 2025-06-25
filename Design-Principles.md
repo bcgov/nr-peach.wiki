@@ -139,19 +139,33 @@ flowchart LR
   CompareTransactionID -->|IncomingPE is newer| OverwriteExistingPE[Overwrite ExistingPE with IncomingPE]
   OverwriteExistingPE --> End[End]
   CompareTransactionID -->|ExistingPE is newer or equal| DoNothing3[Do nothing]
-  DoNothing3 --> End[End]
+  DoNothing3 --> End@{ shape: fr-circ, label: "End" }
 ```
 
 This logic ensures that the merge operation reasonably handles incoming ProcessEvents, prioritizing the most precise and up-to-date information while resolving any divergences between existing and incoming data.
 
 ### Event Matching
 
-The merge operation matches incoming ProcessEvents with existing ones based on their `event.id` attribute. This allows the system to identify which events are related and should be merged together. If an incoming ProcessEvent has an `event.id` that matches an existing event, the system will evaluate the two events for potential updates or conflicts.
+The merge operation matches incoming ProcessEvents with existing ones based on their `event.id` attribute. This allows the system to identify which events are related and should be merged together. If an incoming ProcessEvent has an `event.id` that matches an existing event, the system will evaluate the two events for potential updates or conflicts. Event matching will run on the following principles:
+
+- Events with datetime resolution will be preferred over those with only date resolution:
+  - When an incoming ProcessEvent includes a `datetime` attribute, it will take precedence over an existing event that only has a `date` attribute, provided the `datetime` is more precise and corresponds to the same calendar date.
+  - If both the incoming and existing events share the same `date`, they will be treated as equivalent, and no updates will be performed.
+  - If both the incoming and existing events share the same `datetime`, they will be treated as equivalent, and no updates will be performed.
+- Events containing both a start and end value will be preferred over those with only a start value:
+  - When an incoming ProcessEvent includes both `start` and `end` attributes, it will take precedence over an existing event that only has a `start` attribute, provided the `end` attribute is at or after the `start` attribute, and the `start` dates are equivalent.
+  - When an incoming ProcessEvent only contains a `start` attribute, whereas the existing event has both `start` and `end` attributes, the existing event will be preferred if the `start` date is equivalent to the incoming event's `start` date.
+  - If both the incoming and existing events share the same `start` and `end` values, they will be treated as equivalent, and no updates will be performed.
+  - Refer to [Divergence Handling](#divergence-handling) for resolving Event conflicts with divergent (non-overlapping or partial overlapping) values.
 
 ### Process Matching
 
 The merge operation identifies related ProcessEvents by matching their `process.code` and `process.code_system` attributes. This ensures that incoming events are evaluated against existing ones for updates or conflicts based on consistent and standardized PIES identifiers.
 
+- ProcessEvents are considered a match if both `code_system` and `code` attributes match, provided there is only one unique match on both the Existing and Incoming sides.
+- If `code_system` attributes do not match, the comparison can be short-circuited as no match exists.
+- In cases where multiple matches occur due to identical `code` and `code_system` attributes, these attributes are treated as logically similar. Refer to [Divergence Handling](#divergence-handling) for resolving such conflicts.
+
 ### Divergence Handling
 
-In situations where there are multiple matching processes in either the existing or incoming ProcessEvents, the merge operation will not be able to determine a single authoritative version of the event. In such cases, the system may need to employ additional heuristics or user input to resolve the conflicts and decide which version of the event should be retained.
+In situations where there are multiple matching processes in either the existing or incoming ProcessEvents, the merge operation will not be able to determine a single authoritative version of the ProcessEvent. In such cases, the system may need to employ additional heuristics or user input to resolve the conflicts and decide which version of the event should be retained.
