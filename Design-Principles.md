@@ -91,31 +91,67 @@ Depending on the maturity and frequency of updates from originating systems, the
 
 ### Merge Evaluation Logic
 
-On a high level, the merge algorithm will evaluate the following aspects of the incoming ProcessEvent elements:
+The following pseudocode outlines the high-level logic for evaluating and merging incoming ProcessEvent elements with existing ones:
 
 ```pseudocode
 Let `ExistingPEs` be the set of known Process Events in the record.
 Let `IncomingPEs` be the set of Process Events in the incoming request.
 
-For each `ExistingPE` in `ExistingPEs`:
+FOR each `ExistingPE` in `ExistingPEs`:
   Search for `IncomingPE` in `IncomingPEs` such that:
-    `IncomingPE.Process.Code == ExistingPE.Process.Code`
-    If no match is found:
+    `IncomingPE.process.code == ExistingPE.process.code`
+    IF no match is found:
       Add `IncomingPE` to `ExistingPEs`
-    Else:
+    ELSE:
       Compare `IncomingPE` and `ExistingPE`:
-        If `IncomingPE == ExistingPE`:
-          Do nothing
-        Else if `ExistingPE` contains more precise information:
-          Do nothing
-        Else if `IncomingPE` contains more precise information:
-          Update `ExistingPE` with `IncomingPE`
-        Else if `IncomingPE` and `ExistingPE` contain divergent information:
+      IF `IncomingPE == ExistingPE`:
+        Do nothing
+      ELSE IF `ExistingPE` contains more precise information:
+        Do nothing
+      ELSE IF `IncomingPE` contains more precise information:
+        Update `ExistingPE` with `IncomingPE`
+      ELSE IF `IncomingPE` and `ExistingPE` contain divergent information:
+        Compare the UUIDv7 `transaction_id` timestamp portion of `IncomingPE` and `ExistingPE`:
+        IF `IncomingPE.transaction_id > ExistingPE.transaction_id`:
           Overwrite `ExistingPE` with `IncomingPE`
+        ELSE:
+          Do nothing
 ```
+
+```mermaid
+---
+title: Merge Evaluation Flowchart
+---
+
+flowchart LR
+  Start@{ shape: sm-circ, label: "Start" } --> CheckExistingPEs[Iterate through ExistingPEs]
+  CheckExistingPEs --> MatchIncomingPE{Find matching IncomingPE in IncomingPEs}
+  MatchIncomingPE -->|No match found| AddIncomingPE[Add IncomingPE to ExistingPEs]
+  AddIncomingPE --> End[End]
+  MatchIncomingPE -->|Match found| ComparePEs{Compare IncomingPE with ExistingPE}
+  ComparePEs -->|IncomingPE equals ExistingPE| DoNothing1[Do nothing]
+  DoNothing1 --> End[End]
+  ComparePEs -->|ExistingPE is more precise| DoNothing2[Do nothing]
+  DoNothing2 --> End[End]
+  ComparePEs -->|IncomingPE is more precise| UpdateExistingPE[Update ExistingPE with IncomingPE]
+  UpdateExistingPE --> End[End]
+  ComparePEs -->|IncomingPE and ExistingPE diverge| CompareTransactionID{Compare transaction_id timestamps}
+  CompareTransactionID -->|IncomingPE is newer| OverwriteExistingPE[Overwrite ExistingPE with IncomingPE]
+  OverwriteExistingPE --> End[End]
+  CompareTransactionID -->|ExistingPE is newer or equal| DoNothing3[Do nothing]
+  DoNothing3 --> End[End]
+```
+
+This logic ensures that the merge operation reasonably handles incoming ProcessEvents, prioritizing the most precise and up-to-date information while resolving any divergences between existing and incoming data.
 
 ### Event Matching
 
+The merge operation matches incoming ProcessEvents with existing ones based on their `event.id` attribute. This allows the system to identify which events are related and should be merged together. If an incoming ProcessEvent has an `event.id` that matches an existing event, the system will evaluate the two events for potential updates or conflicts.
+
 ### Process Matching
 
+The merge operation identifies related ProcessEvents by matching their `process.code` and `process.code_system` attributes. This ensures that incoming events are evaluated against existing ones for updates or conflicts based on consistent and standardized PIES identifiers.
+
 ### Divergence Handling
+
+In situations where there are multiple matching processes in either the existing or incoming ProcessEvents, the merge operation will not be able to determine a single authoritative version of the event. In such cases, the system may need to employ additional heuristics or user input to resolve the conflicts and decide which version of the event should be retained.
