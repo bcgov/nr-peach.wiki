@@ -169,3 +169,39 @@ The merge operation identifies related ProcessEvents by matching their `process.
 ### Divergence Handling
 
 In situations where there are multiple matching processes in either the existing or incoming ProcessEvents, the merge operation will not be able to determine a single authoritative version of the ProcessEvent. In such cases, the system may need to employ additional heuristics or user input to resolve the conflicts and decide which version of the event should be retained.
+
+> [!NOTE]
+> We may need to consider implementing merge reconciliation endpoints that require human intervention in order to assess, as some of these conflicts will not be resolvable by the system alone.
+
+#### Multiple Matches
+
+When comparing between different ProcessEventSets, it is possible to encounter situations where there exists multiple Process matches for a given code and code_system. Under these circumstances, the logic to deterministically resolve which ProcessEvents are to be kept, dropped, or merged can become very complex, as the context will also depend on the attached Event information.
+
+Once we have identified a subset of ProcessEvents within the ProcessEventSet that share the same Process, we anticipate needing to implement some form of sieve algorithm to appropriately identify and match ProcessEvents. On a high level, we would need to do another looped iteration, this time through the shared subset of ProcessEvents which contain the same logical Process.
+
+The following outcomes are possible after this second sieve operation:
+
+- All ProcessEvents were able to be bijectively matched, and the merge operation can proceed as normal.
+- Some ProcessEvents were able to be matched, while others were not. In this case, we would require branching logic to handle the matched and unmatched ProcessEvents separately.
+- No ProcessEvents were able to be matched, and the merge operation will need to determine if accepting both sets of ProcessEvents is appropriate, or if one set should be dropped in favor of the other.
+
+> [!WARNING]
+> For all the ProcessEvent cases where a match is not unable to be established, we will not have enough empirical data available to do a confident merge. We will need to explore the design space for how to handle these cases, as they will have ramifications on how we curate and maintain a canonical set of information within the PEACH API. It is likely that we will need to implement some form of user input or manual intervention to resolve these conflicts, as the system may not be able to determine the correct course of action automatically.
+
+#### Date Divergences
+
+When comparing between Events, there are multiple scenarios that can occur, independent of date precision:
+
+- The date values match line for line
+- The date value durations partially overlap (either the start and end are different, but the duration within shares some common timeframe)
+- Both events contain non-overlapping start values, implying that both events may still be valid and ongoing.
+- The date value durations do not overlap at all (either the start or end is different, and the duration does not share any common timeframe)
+
+In each of these scenarios, we will handle the divergence based on the following principles:
+
+- For partial overlaps, consider them as different ProcessEvents; both must be retained, and the system should not attempt to merge them.
+  - If the partial overlap does not share a common start nor end value, the events are distinct and should be treated separately.
+  - If the partial overlap shares a common start or end value, there is a possibility that the two events are mergeable, but this would likely require human intervention to assess.
+- For non-overlapping Events, the system should retain both events as they represent different states or periods of the process.
+- For open-ended events (where the end value is not defined), the system should retain the event as it represents an ongoing Process.
+  - If there are two identical ProcessEvents with different open-ended start values, the system should retain both events as they represent different states of the process at different times.
