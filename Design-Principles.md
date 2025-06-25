@@ -84,3 +84,22 @@ While the LRU cache implementation can theoretically work with queries that yiel
 
 > [!NOTE]
 > Behavior in this section is not finalized and may change over time
+
+The PEACH API accepts ProcessEventSet records as either an assertion (`PUT /process-events`) or a merge operation (`POST /process-events`). The assertion operation takes whatever is provided in the request body and hard replaces all of the content in that record, assuming the content passes validation. On the other hand, the merge operation is designed to intelligently deduce and combine new ProcessEvents with existing ones, ensuring that the record reflects the most up-to-date state of its associated processes.
+
+Depending on the maturity and frequency of updates from originating systems, they may choose to use either the assertion or merge operation. The merge operation is particularly useful for systems that frequently update their ProcessEvents, as it allows them to submit only differential changes without needing to resend the entire set of events. Originating systems may use either operation depending on their needs, but they must ensure that the request body complies with the [ProcessEventSet](https://bcgov.github.io/nr-pies/docs/spec/element/message/process_event_set) message element definition.
+
+On a high level, the merge algorithm will evaluate the following aspects of the incoming ProcessEvent elements:
+
+- For each known ProcessEvent in the record:
+  - Search for and match on any ProcessEvents in the incoming request that contains the same Process code
+    - If there is no Process code match, add the new incoming request
+    - If there is a Process code match, compare the Events
+      - If the Events are an exact match, do nothing
+      - If the incoming request contains more precise information than the existing ProcessEvent, update the existing ProcessEvent with the new information
+      - If the existing ProcessEvent contains more precise information than the incoming request, do nothing
+      - If the existing ProcessEvent and the incoming request contain divergent information, the existing ProcessEvent will be overwritten by the incoming request
+
+### Event Matching
+
+### Process Matching
