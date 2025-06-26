@@ -62,6 +62,8 @@ Operations for managing Process Events.
 
 This endpoint focuses on retrieving all ProcessEvents associated with a specific record. The response body should comply with the [ProcessEventSet](https://bcgov.github.io/nr-pies/docs/spec/element/message/process_event_set) message element definition.
 
+Please check the notes on [Record Identification](#record-identification) for more details on how to properly query for records.
+
 ### Merge Process Events
 
 - **Endpoint**: `POST /process-events`
@@ -87,6 +89,8 @@ When using this endpoint, the client should ensure that the provided set of Proc
 
 This endpoint will purge all ProcessEvents associated with a specific record. It is intended for use in scenarios where a record needs to be reset or cleared of all associated process events. Note that this operation is irreversible and should be used with caution. This operation will not delete the record itself, only its associated process events.
 
+Please check the notes on [Record Identification](#record-identification) for more details on how to properly query for records.
+
 ## Records
 
 > [!WARNING]
@@ -101,6 +105,8 @@ Operations for managing Records and Record Linkages.
 
 This endpoint focuses on retrieving all RecordLinkages associated with a specific record. The response body should yield an array of [RecordLinkage](https://bcgov.github.io/nr-pies/docs/spec/element/message/record_linkage) message elements.
 
+Please check the notes on [Record Identification](#record-identification) for more details on how to properly query for records.
+
 ### Add Record Linkage
 
 - **Endpoint**: `PUT /record-linkages`
@@ -108,12 +114,16 @@ This endpoint focuses on retrieving all RecordLinkages associated with a specifi
 
 This endpoint is used to add new RecordLinkages to a specific record. It allows clients to associate additional records with the current record, enhancing the relationships and connections between different records in different systems. The request body should comply with the [RecordLinkage](https://bcgov.github.io/nr-pies/docs/spec/element/message/record_linkage) message element definition.
 
+Please check the notes on [Record Identification](#record-identification) for more details on how to properly query for records.
+
 ### Delete Record Linkage
 
 - **Endpoint**: `DELETE /record-linkages`
 - **Description**: Deletes a specific RecordLinkage associated with a record.
 
 This endpoint is used to delete a specific RecordLinkage associated with a record. It allows clients to remove the association between two records, effectively severing the link between them. The request should identify the two records that are linked together, and the request will remove the linkage between them. This operation is useful for maintaining the integrity of record relationships and ensuring that only relevant linkages are retained.
+
+Please check the notes on [Record Identification](#record-identification) for more details on how to properly query for records.
 
 ## Systems
 
