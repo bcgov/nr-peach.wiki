@@ -12,6 +12,7 @@ A microservice focused on permitting exchange, aggregation and collection using 
 - [Design Principles](Design-Principles)
 - [Software Architecture](Software-Architecture)
 - [Configuration](Configuration)
+- [Coding Style Guide](Coding-Style-Guide)
 
 ## Infrastructure Design
 
