@@ -6,23 +6,23 @@ This page provides a rough outline of the features that we are targeting for PEA
 
 ### General
 
-- [ ] General Documentation
+- [x] General Documentation
 - [x] Database action auditing
 - [x] Over 80% coverage in unit tests
 - [x] Core application scaffolded
 
 ### Authentication & Infrastructure
 
-- [ ] JWT Based Authentication
-- [ ] Actor-based record attestations
 - [x] CI/CD for ghcr.io publishing
 - [ ] CI/CD for cloud deployment
+- [ ] JWT Based Authentication
+- [ ] Actor-based record attestations
 
 ### ProcessEventSet Message support
 
 - [x] Assert and replace a ProcessEventSet
-- [ ] Delete ProcessEvents for a Record
-- [ ] List ProcessEvents for a Record
+- [x] Delete ProcessEvents for a Record
+- [x] List ProcessEvents for a Record
 - [ ] Add and merge with an existing ProcessEventSet
 
 ### RecordLinkage Message support
