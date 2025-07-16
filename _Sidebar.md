@@ -17,6 +17,7 @@
 #### Infrastructure Design
 
 - [Cloud Architecture](Cloud-Architecture)
+- [Performance](Performance)
 
 #### Product Roadmap
 

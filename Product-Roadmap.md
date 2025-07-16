@@ -10,6 +10,7 @@ This page provides a rough outline of the features that we are targeting for PEA
 - [x] Database action auditing
 - [x] Over 80% coverage in unit tests
 - [x] Core application scaffolded
+- [x] Load testing suite in place
 
 ### Authentication & Infrastructure
 
