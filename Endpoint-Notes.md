@@ -5,7 +5,7 @@ This page outlines the general usage patterns and organization of the PEACH API.
 ## Table of Contents
 
 - [Overview](#overview)
-- [Processes](#processes)
+- [Linkages](#linkages)
 - [Records](#records)
 - [Systems](#systems)
 
@@ -51,52 +51,12 @@ graph LR
 
 Client applications will know when disambiguation is required when the request yields an HTTP 409 Conflict response. Clients are strongly encouraged to handle this gracefully, either by always providing the `system_id` when retrieving records or by implementing logic to handle conflicts and retrying with the appropriate parameter expansion.
 
-## Processes
-
-Operations for managing Process Events.
-
-### List Process Events
-
-- **Endpoint**: `GET /process-events`
-- **Description**: Retrieves a set of all known ProcessEvents associated with a record.
-
-This endpoint focuses on retrieving all ProcessEvents associated with a specific record. The response body should comply with the [ProcessEventSet](https://bcgov.github.io/nr-pies/docs/spec/element/message/process_event_set) message element definition.
-
-Please check the notes on [Record Identification](#record-identification) for more details on how to properly query for records.
-
-### Merge Process Events
-
-- **Endpoint**: `POST /process-events`
-- **Description**: Adds and merges all known ProcessEvents associated with a record.
-
-This endpoint is used to add and modify new ProcessEvents to a specific record. It allows clients to submit a set of ProcessEvents that should be associated with the record. The request body should comply with the [ProcessEventSet](https://bcgov.github.io/nr-pies/docs/spec/element/message/process_event_set) message element definition.
-
-When using this endpoint, the client may provide an incomplete set of ProcessEvents. The server will attempt to merge the provided events with the existing ones, ensuring that any new events are added and existing ones are updated as necessary. Refer to the [Merge Algorithm](Design-Principles#merge-algorithm) for more details on how merging is handled.
-
-### Assert Process Events
-
-- **Endpoint**: `PUT /process-events`
-- **Description**: Replaces all known ProcessEvents associated with a record.
-
-This endpoint is used to assert the current state of ProcessEvents associated with a record. It replaces all existing ProcessEvents with the provided set, ensuring that the record reflects the latest state of its associated processes. This operation is idempotent, meaning that multiple identical requests will have the same effect as a single request.
-
-When using this endpoint, the client should ensure that the provided set of ProcessEvents is complete and accurate, as it will overwrite any existing events. This is particularly useful in scenarios where a record needs to be reset or updated with a new set of process events as sent by the client.
-
-### Delete Process Events
-
-- **Endpoint**: `DELETE /process-events`
-- **Description**: Deletes all known ProcessEvents associated with a record.
-
-This endpoint will purge all ProcessEvents associated with a specific record. It is intended for use in scenarios where a record needs to be reset or cleared of all associated process events. Note that this operation is irreversible and should be used with caution. This operation will not delete the record itself, only its associated process events.
-
-Please check the notes on [Record Identification](#record-identification) for more details on how to properly query for records.
-
-## Records
+## Linkages
 
 > [!WARNING]
 > Behavior in this section is not finalized and may change over time
 
-Operations for managing Records and Record Linkages.
+Operations for managing Record Linkages.
 
 ### List Record Linkages
 
@@ -122,6 +82,46 @@ Please check the notes on [Record Identification](#record-identification) for mo
 - **Description**: Deletes a specific RecordLinkage associated with a record.
 
 This endpoint is used to delete a specific RecordLinkage associated with a record. It allows clients to remove the association between two records, effectively severing the link between them. The request should identify the two records that are linked together, and the request will remove the linkage between them. This operation is useful for maintaining the integrity of record relationships and ensuring that only relevant linkages are retained.
+
+Please check the notes on [Record Identification](#record-identification) for more details on how to properly query for records.
+
+## Records
+
+Operations for managing Records.
+
+### List Records
+
+- **Endpoint**: `GET /records`
+- **Description**: Retrieves a set of all known Events associated with a record.
+
+This endpoint focuses on retrieving all Events associated with a specific record. The response body should comply with the [Record](https://bcgov.github.io/nr-pies/docs/spec/element/message/record) message element definition.
+
+Please check the notes on [Record Identification](#record-identification) for more details on how to properly query for records.
+
+### Merge Records
+
+- **Endpoint**: `POST /records`
+- **Description**: Adds and merges all known Events associated with a record.
+
+This endpoint is used to add and modify new Events to a specific record. It allows clients to submit a set of Events that should be associated with the record. The request body should comply with the [Record](https://bcgov.github.io/nr-pies/docs/spec/element/message/record) message element definition.
+
+When using this endpoint, the client may provide an incomplete set of Events. The server will attempt to merge the provided events with the existing ones, ensuring that any new events are added and existing ones are updated as necessary. Refer to the [Merge Algorithm](Design-Principles#merge-algorithm) for more details on how merging is handled.
+
+### Assert Records
+
+- **Endpoint**: `PUT /records`
+- **Description**: Replaces all known Events associated with a record.
+
+This endpoint is used to assert the current state of Events associated with a record. It replaces all existing Events with the provided set, ensuring that the record reflects the latest state of its associated processes. This operation is idempotent, meaning that multiple identical requests will have the same effect as a single request. The request body should comply with the [Record](https://bcgov.github.io/nr-pies/docs/spec/element/message/record) message element definition.
+
+When using this endpoint, the client should ensure that the provided set of Events is complete and accurate, as it will overwrite any existing events. This is particularly useful in scenarios where a record needs to be reset or updated with a new canonical set of events as sent by the client.
+
+### Prune Records
+
+- **Endpoint**: `DELETE /records`
+- **Description**: Deletes all known Events associated with a record.
+
+This endpoint will prune all Events associated with a specific record. It is intended for use in scenarios where a record needs to be reset or cleared of all associated events. Note that this operation is irreversible and should be used with caution. This operation will not delete the record itself, only its associated events.
 
 Please check the notes on [Record Identification](#record-identification) for more details on how to properly query for records.
 

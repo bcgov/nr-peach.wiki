@@ -15,16 +15,17 @@ This page provides a rough outline of the features that we are targeting for PEA
 ### Authentication & Infrastructure
 
 - [x] CI/CD for ghcr.io publishing
-- [ ] CI/CD for cloud deployment
+- [x] CI/CD for cloud deployment
 - [ ] JWT Based Authentication
 - [ ] Actor-based record attestations
 
-### ProcessEventSet Message support
+### Record Message support
 
+- [x] Assert and replace an OnHoldSet
 - [x] Assert and replace a ProcessEventSet
-- [x] Delete ProcessEvents for a Record
-- [x] List ProcessEvents for a Record
-- [ ] Add and merge with an existing ProcessEventSet
+- [x] Prune all events in a Record
+- [x] List all events in a Record
+- [ ] Add and merge with an existing EventSet
 
 ### RecordLinkage Message support
 
