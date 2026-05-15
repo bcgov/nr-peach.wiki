@@ -16,8 +16,7 @@ This page provides a rough outline of the features that we are targeting for PEA
 
 - [x] CI/CD for ghcr.io publishing
 - [x] CI/CD for cloud deployment
-- [ ] JWT Based Authentication
-- [ ] Actor-based record attestations
+- [x] JWT Based Authentication
 
 ### Record Message support
 
@@ -36,7 +35,7 @@ This page provides a rough outline of the features that we are targeting for PEA
 ### System Record actions
 
 - [ ] Get system records
-- [ ] Delete system records
+- [x] Delete system records
 - [ ] Check if a system has records
 
 ## v0.2.0 - TBD
