@@ -1,9 +1,6 @@
 # Cloud Architecture
 
-> [!NOTE]
-> Documentation on this page is still under construction
-
-This page describes the planned architecture for deploying the PEACH API to the cloud.
+This page describes the general architecture for deploying the PEACH API to the cloud.
 
 ## Network Diagram
 
@@ -16,23 +13,24 @@ title: Cloud Network Diagram
 
 graph LR
     subgraph Cloud Infrastructure
-        API@{ shape: hex, label: "API Gateway" }
+        FD@{ shape: hex, label: "Front Door" }
         P[PEACH]
         DB@{ shape: cyl, label: "Database" }
     end
     subgraph Client Infrastructure
-        DCS@{ shape: procs, label: "Destination Client Systems" }
-        SCS@{ shape: procs, label: "Source Client Systems" }
+        CS@{ shape: procs, label: "Consumer Systems" }
+        PS@{ shape: procs, label: "Provider Systems" }
     end
 
-    API <--> P
-    API -->|Queries| DCS
-    P <--> DB
-    SCS -->|Pushes| API
+    CS -->|Reads| FD
+    FD -->|Forwards| P
+    P -->|Manages| DB
+    PS -->|Writes| FD
 ```
 
-The diagram is currently drawn to be platform agnostic; instead it focuses on the core fundamentals of what we envision a deployment would look like.
+While PEACH is deployed on Azure Cloud, the diagram is currently drawn to be relatively platform agnostic. It focuses
+on the core fundamentals of what a deployment would look like.
 
 ## References
 
-- [Internal Documentation](https://apps.nrs.gov.bc.ca/int/confluence/display/PMT/%5BPEACH%5D+Permitting+Exchange%2C+Aggregation+and+Collection+Hub)
+- [Internal Documentation](https://apps.nrs.gov.bc.ca/int/confluence/display/PMT/%5BPEACH%5D+Permitting+Exchange,+Aggregation+and+Collection+Hub#id-[PEACH]PermittingExchange,AggregationandCollectionHub-Architecture)
