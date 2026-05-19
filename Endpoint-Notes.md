@@ -76,6 +76,11 @@ This endpoint is used to add new RecordLinkages to a specific record. It allows 
 
 Please check the notes on [Record Identification](#record-identification) for more details on how to properly query for records.
 
+> [!NOTE]
+> This endpoint supports an accompanying validation endpoint at `PUT /record-linkages/validate` which allows clients to
+> validate their request body before making the actual request. This is particularly useful for clients that want to
+> ensure their request will succeed before making changes to the system.
+
 ### Delete Record Linkage
 
 - **Endpoint**: `DELETE /record-linkages`
@@ -107,6 +112,11 @@ This endpoint is used to add and modify new Events to a specific record. It allo
 
 When using this endpoint, the client may provide an incomplete set of Events. The server will attempt to merge the provided events with the existing ones, ensuring that any new events are added and existing ones are updated as necessary. Refer to the [Merge Algorithm](Design-Principles#merge-algorithm) for more details on how merging is handled.
 
+> [!NOTE]
+> This endpoint supports an accompanying validation endpoint at `POST /records/validate` which allows clients to
+> validate their request body before making the actual request. This is particularly useful for clients that want to
+> ensure their request will succeed before making changes to the system.
+
 ### Assert Records
 
 - **Endpoint**: `PUT /records`
@@ -115,6 +125,11 @@ When using this endpoint, the client may provide an incomplete set of Events. Th
 This endpoint is used to assert the current state of Events associated with a record. It replaces all existing Events with the provided set, ensuring that the record reflects the latest state of its associated processes. This operation is idempotent, meaning that multiple identical requests will have the same effect as a single request. The request body should comply with the [Record](https://bcgov.github.io/nr-pies/docs/spec/element/message/record) message element definition.
 
 When using this endpoint, the client should ensure that the provided set of Events is complete and accurate, as it will overwrite any existing events. This is particularly useful in scenarios where a record needs to be reset or updated with a new canonical set of events as sent by the client.
+
+> [!NOTE]
+> This endpoint supports an accompanying validation endpoint at `PUT /records/validate` which allows clients to
+> validate their request body before making the actual request. This is particularly useful for clients that want to
+> ensure their request will succeed before making changes to the system.
 
 ### Prune Records
 
