@@ -7,6 +7,11 @@ A microservice focused on permitting exchange, aggregation and collection using 
 - [Authentication](Authentication)
 - [Endpoint Notes](Endpoint-Notes)
 
+## Infrastructure Design
+
+- [Cloud Architecture](Cloud-Architecture)
+- [Performance](Performance)
+
 ## Software Design
 
 - [Design Principles](Design-Principles)
@@ -14,14 +19,13 @@ A microservice focused on permitting exchange, aggregation and collection using 
 - [Configuration](Configuration)
 - [Coding Style Guide](Coding-Style-Guide)
 
-## Infrastructure Design
-
-- [Cloud Architecture](Cloud-Architecture)
-- [Performance](Performance)
-
 ## Product Roadmap
 
 - [Product Roadmap](Product-Roadmap)
+
+## Research
+
+- [Model Cost Comparison](Model-Cost-Comparison)
 
 ## Contact Us
 
