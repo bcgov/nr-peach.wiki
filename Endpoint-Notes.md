@@ -5,6 +5,7 @@ This page outlines the general usage patterns and organization of the PEACH API.
 ## Table of Contents
 
 - [Overview](#overview)
+- [Assets](#assets)
 - [Linkages](#linkages)
 - [Records](#records)
 - [Systems](#systems)
@@ -51,6 +52,27 @@ graph LR
 
 Client applications will know when disambiguation is required when the request yields an HTTP 409 Conflict response. Clients are strongly encouraged to handle this gracefully, either by always providing the `system_id` when retrieving records or by implementing logic to handle conflicts and retrying with the appropriate parameter expansion.
 
+## Assets
+
+> [!WARNING]
+> Behavior in this section is not finalized and may change over time
+
+Operations for managing Assets. May potentially proxy to JIRA API.
+
+### Get Asset Header
+
+- **Endpoint**: `GET /assets`
+- **Description**: Get a specific asset header
+
+This endpoint retrieves the header information for a specific asset. The response body should comply with the [Header](https://bcgov.github.io/nr-pies/docs/spec/element/data/header) data element definition. The main purpose of this endpoint is to provide a quick overview of the asset's metadata, and also doubles as a way to check if the asset exists in the system.
+
+### Delete Asset
+
+- **Endpoint**: `DELETE /assets`
+- **Description**: Deletes a specific Asset.
+
+This endpoint is used to delete a specific asset from the system. It allows clients to remove an asset and all its associated data from the PEACH API. The request should identify the asset to be deleted, and the operation will remove it from the system entirely. This operation is irreversible and should be used with caution, as it will permanently delete the asset and all its associated data.
+
 ## Linkages
 
 > [!WARNING]
@@ -63,7 +85,7 @@ Operations for managing Record Linkages.
 - **Endpoint**: `GET /record-linkages`
 - **Description**: Retrieves a flattened set of all known RecordLinkages associated with a record.
 
-This endpoint focuses on retrieving all RecordLinkages associated with a specific record. The response body should yield an array of [RecordLinkage](https://bcgov.github.io/nr-pies/docs/spec/element/message/record_linkage) message elements.
+This endpoint focuses on retrieving all RecordLinkages associated with a specific record, optionally limiting traversal depth in the graph. The response body should yield an array of [RecordLinkage](https://bcgov.github.io/nr-pies/docs/spec/element/message/record_linkage) message elements.
 
 Please check the notes on [Record Identification](#record-identification) for more details on how to properly query for records.
 
@@ -84,7 +106,7 @@ Please check the notes on [Record Identification](#record-identification) for mo
 ### Delete Record Linkage
 
 - **Endpoint**: `DELETE /record-linkages`
-- **Description**: Deletes a specific RecordLinkage associated with a record.
+- **Description**: Deletes a linkage between two specific records (requires both record and linked_record identifiers).
 
 This endpoint is used to delete a specific RecordLinkage associated with a record. It allows clients to remove the association between two records, effectively severing the link between them. The request should identify the two records that are linked together, and the request will remove the linkage between them. This operation is useful for maintaining the integrity of record relationships and ensuring that only relevant linkages are retained.
 
@@ -153,17 +175,3 @@ Operations for managing Systems. May potentially proxy to JIRA API.
 - **Description**: Checks if a specific system has records being tracked. Returns true if the system is being tracked, false if system is known but not tracked, 404 if not found in JIRA ITSM (TBD in scope?).
 
 This endpoint behaves as a predicate to determine if a specific system is being tracked by the PEACH API. It returns a boolean value indicating whether the system has records associated with it. If the system is known but not currently tracked, it will return false. If the system is not found in the JIRA ITSM, it will return a 404 Not Found response.
-
-### Get Record Header
-
-- **Endpoint**: `GET /system-records`
-- **Description**: Get a specific system record header
-
-This endpoint retrieves the header information for a specific system record. The response body should comply with the [Header](https://bcgov.github.io/nr-pies/docs/spec/element/data/header) data element definition. The main purpose of this endpoint is to provide a quick overview of the record's metadata, and also doubles as a way to check if the record exists in the system.
-
-### Delete Record
-
-- **Endpoint**: `DELETE /system-records`
-- **Description**: Deletes a specific RecordLinkage associated with a record.
-
-This endpoint is used to delete a specific record from the system. It allows clients to remove a record and all its associated data from the PEACH API. The request should identify the record to be deleted, and the operation will remove it from the system entirely. This operation is irreversible and should be used with caution, as it will permanently delete the record and all its associated data.
